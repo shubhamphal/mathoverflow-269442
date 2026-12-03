@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow269442.four_group_uniformities",
+    "Mathoverflow269442.roelckeCompletion_exists_and_bispace",
+    "Mathoverflow269442.shiftContinuousSemigroup_implies_balanced",
+    "Mathoverflow269442.no_balancedMul_of_conjugation_obstruction",
+    "Mathoverflow269442.sin_roelckeCompletion_topologicalGroup",
+    "Mathoverflow269442.permNat_roelckeCompletion_semitopological_inverseMonoid",
+    "Mathoverflow269442.exists_polish_roelckePrecompact_counterexample",
+    "Mathoverflow269442.mathoverflow_269442"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

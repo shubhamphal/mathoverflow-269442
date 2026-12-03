@@ -1,0 +1,160 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Obstructions and a Four-Level Algebraic Hierarchy for the Roelcke Completion of a Topological Group (MathOverflow 269442)"
+  description: >-
+    Complete, self-contained Lean 4 negative resolution and sharp structural
+    classification of MathOverflow question 269442 (posed by Taras Banakh on
+    May 10, 2017), together with the companion AMS LaTeX paper in
+    paper/mathoverflow_269442.tex. Over only two Mathlib imports
+    (Mathlib.Topology.MetricSpace.Polish and
+    Mathlib.Topology.UniformSpace.Completion), develops all four canonical
+    uniformities on a topological group G, establishes the unique pointed
+    involutive (G, G)-bispace structure on every Hausdorff Roelcke completion R
+    and the automatic reduction of shift-continuous semigroup and balanced
+    ternary heap laws to (G, G)-balanced binary operations, and proves a general
+    conjugation-stabilizer obstruction. Instantiating this obstruction on the
+    automorphism-and-anti-automorphism group G = Aut^{+/-}(Gamma) of an
+    explicit countable Rado graph Gamma on N x Fin 4 with an order-four
+    parity-reversing anti-automorphism yields a non-Archimedean Roelcke
+    precompact Polish group whose compact Hausdorff Roelcke completion admits
+    no shift-continuous semigroup extending G, no (G, G)-balanced binary
+    operation (even non-associative, discontinuous, or incompatible with G),
+    and no (G, G)-balanced ternary heap, while its index-two open normal
+    subgroup G_0 = Aut(Gamma) admits two distinct shift-continuous involutive
+    monoid structures on its compact Roelcke completion yet no shift-compatible
+    one-sided continuous binary extension. Together with the topological group
+    completion of SIN groups and the compact semitopological inverse monoid
+    completion of Sym(N), this establishes a strict four-level algebraic
+    hierarchy for Hausdorff Roelcke completions.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.GR", "math.GN", "math.LO", "math.CO"]
+  msc2020: ["22A05", "22A15", "54E15", "20B27", "05C63"]
+
+sources:
+  - title: "Obstructions and a Four-Level Algebraic Hierarchy for the Roelcke Completion of a Topological Group"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_269442.tex"
+    relationship: "other"
+    note: "Original negative resolution of MathOverflow question 269442 via the conjugation-stabilizer obstruction on Aut^{+/-}(Gamma) for an explicit Rado graph Gamma with order-four parity-reversing anti-automorphism, index-two symmetry-breaking dichotomy over Aut(Gamma), universal pointed involutive (G, G)-bispace theorem, and complete four-level algebraic hierarchy; formalized in Mathoverflow269442.lean with AMS paper paper/mathoverflow_269442.{tex,pdf}."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Has the Roelcke completion of a topological group any reasonable algebraic structure?"
+    authors:
+      - "Taras Banakh"
+    type: "website"
+    location: "https://mathoverflow.net/questions/269442"
+    relationship: "background"
+    note: "Source MathOverflow question 269442 (asked May 10, 2017, edited July 11, 2023), asking whether the Hausdorff Roelcke completion of a topological group G has any reasonable algebraic structure and specifically whether it is always a semigroup extending G with continuous left and right shifts by elements of G."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete, self-contained proof over two Mathlib imports of all eight
+    exported theorems: (1) four_group_uniformities developing the left, right,
+    two-sided, and Roelcke uniformities and proving the SIN group equivalence;
+    (2) roelckeCompletion_exists_and_bispace proving existence, uniqueness up
+    to unique uniform isomorphism, and the canonical pointed involutive
+    (G, G)-bispace on every Hausdorff Roelcke completion;
+    (3) shiftContinuousSemigroup_implies_balanced reducing shift-continuous
+    semigroups and balanced ternary heaps to (G, G)-balanced binary operations;
+    (4) no_balancedMul_of_conjugation_obstruction establishing the general
+    conjugation-stabilizer criterion; (5) sin_roelckeCompletion_topologicalGroup
+    (Level 1); (6) permNat_roelckeCompletion_semitopological_inverseMonoid
+    (Level 2); (7) exists_polish_roelckePrecompact_counterexample (Levels 3 and
+    4, including index-two symmetry breaking between Aut(Gamma) and
+    Aut^{+/-}(Gamma)); and (8) mathoverflow_269442 refuting Banakh's universal
+    shift-continuous semigroup question for Hausdorff topological groups.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 75 minutes end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 269442 (Taras Banakh, May 2017); formalized directly over two Mathlib imports without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents discovered the conjugation-stabilizer obstruction and self-complementary Rado graph counterexample G = Aut^{+/-}(Gamma) with its four-level Roelcke hierarchy, wrote Mathoverflow269442.lean, and prepared paper/mathoverflow_269442.tex."
+
+fidelity:
+  divergences: >-
+    None. roelckeEntourages G formalizes verbatim the entourage filter generated
+    by {(x, y) in G x G | y in U x U} over open neighborhoods U of 1 in G;
+    IsRoelckeCompletion G R iota formalizes a complete separated (T0, hence
+    automatically Hausdorff T2) uniform space R with a dense map iota : G -> R
+    pulling uniformity R back to roelckeEntourages G; and
+    HasShiftContinuousSemigroup formalizes a Semigroup R with iota(g * h) =
+    iota(g) * iota(h) and continuous left and right shifts x |-> iota(g) * x
+    and x |-> x * iota(g) for all g in G. The negative theorem refutes the
+    statement already for a non-Archimedean Roelcke precompact Polish (hence
+    T2, second-countable, completely metrizable) group G with compact Hausdorff
+    R, and holds for every Hausdorff Roelcke completion of G.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and comparator across all eight exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity audit against MathOverflow question 269442, independent finite-model verification of the N x Fin 4 Ackermann-Rado graph, order-four parity-reversing anti-automorphism, parity-refined extension witness, and free/co-free coupling monoid laws and anti-automorphic conjugation, and programmatic declaration-level alignment check against paper/mathoverflow_269442.tex."
+
+alignment:
+  namespace: "Mathoverflow269442"
+  statements:
+    - source: "Proposition 2.1 (paper/mathoverflow_269442.tex); four canonical group uniformities and SIN group equivalence"
+      lean: "Mathoverflow269442.four_group_uniformities"
+      module: "Mathoverflow269442"
+      status: "proved"
+      note: "Proves uniformity and topology compatibility of left, right, two-sided, and Roelcke entourages, lattice relations, and equivalence of IsSINGroup with L = R and Roelcke = two-sided."
+    - source: "Theorem 1.1(1) and Lemma 2.2 (paper/mathoverflow_269442.tex); universal existence, uniqueness, and canonical pointed involutive (G, G)-bispace"
+      lean: "Mathoverflow269442.roelckeCompletion_exists_and_bispace"
+      module: "Mathoverflow269442"
+      status: "proved"
+      note: "Establishes existence and unique uniform isomorphism of Hausdorff Roelcke completions, injectivity for T0 G, and existence and uniqueness of RoelckeBispace."
+    - source: "Theorem 1.1(2)-(3) (paper/mathoverflow_269442.tex); automatic shift/unit identity and reduction to (G, G)-balanced binary operations"
+      lean: "Mathoverflow269442.shiftContinuousSemigroup_implies_balanced"
+      module: "Mathoverflow269442"
+      status: "proved"
+      note: "Proves every shift-continuous semigroup extension agrees with the canonical shifts, has iota(1) as two-sided unit, and yields HasBalancedMul, and that HasBalancedHeap implies HasBalancedMul."
+    - source: "Theorem 1.2 (paper/mathoverflow_269442.tex); general conjugation-stabilizer obstruction"
+      lean: "Mathoverflow269442.no_balancedMul_of_conjugation_obstruction"
+      module: "Mathoverflow269442"
+      status: "proved"
+      note: "Rules out all (G, G)-balanced binary operations, balanced ternary heaps, and shift-continuous semigroups under the (G_0, tau) conjugation-stabilizer hypotheses."
+    - source: "Theorem 1.4(1) (paper/mathoverflow_269442.tex); Level 1 - topological group structure on Roelcke completions of SIN groups"
+      lean: "Mathoverflow269442.sin_roelckeCompletion_topologicalGroup"
+      module: "Mathoverflow269442"
+      status: "proved"
+      note: "Equips every Hausdorff Roelcke completion of any SIN topological group with a topological group structure extending G."
+    - source: "Theorem 1.4(2) (paper/mathoverflow_269442.tex); Level 2 - compact semitopological inverse monoid completion of Sym(N)"
+      lean: "Mathoverflow269442.permNat_roelckeCompletion_semitopological_inverseMonoid"
+      module: "Mathoverflow269442"
+      status: "proved"
+      note: "Proves Sym(N) is Polish non-Archimedean and its compact Hausdorff Roelcke completion carries a semitopological inverse monoid extending Sym(N) but no left-shift-continuous group extension."
+    - source: "Theorem 1.3(1)-(3) (paper/mathoverflow_269442.tex); Levels 3 and 4 - Polish Roelcke precompact counterexample Aut^{+/-}(Gamma) and index-two dichotomy over Aut(Gamma)"
+      lean: "Mathoverflow269442.exists_polish_roelckePrecompact_counterexample"
+      module: "Mathoverflow269442"
+      status: "proved"
+      note: "Exhibits non-Archimedean Roelcke precompact Polish G = Aut^{+/-}(Gamma) with no balanced binary/heap or shift-continuous semigroup on its compact Roelcke completion, and index-two open normal G_0 = Aut(Gamma) with two shift-continuous involutive monoids and no one-sided continuous multiplication."
+    - source: "Theorem 1.3(2) (paper/mathoverflow_269442.tex); negative resolution of MathOverflow question 269442"
+      lean: "Mathoverflow269442.mathoverflow_269442"
+      module: "Mathoverflow269442"
+      status: "proved"
+      note: "Refutes that the Hausdorff Roelcke completion of every Hausdorff topological group admits a shift-continuous semigroup structure extending group multiplication."
